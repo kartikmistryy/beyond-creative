@@ -9,7 +9,6 @@ const services = [
     image: "/images/paper/3YT70D7YQXBJFZCAERSE9FAN6Q.webp",
     homeBody:
       "AI voice receptionists, call handling and workflow automation, with custom setup and ongoing monitoring.",
-    homeImage: "/images/paper/3HC21SMSD48ZZ0K66VTBYSRFYP.webp",
     href: "/services/ai-business-automation",
   },
   {
@@ -20,7 +19,6 @@ const services = [
     image: "/images/paper/0N8GNM5E88DZKAVQ63FB8G19RY.webp",
     homeBody:
       "Brand strategy, visual identities, rebrands and guidelines that keep your brand consistent across every touchpoint.",
-    homeImage: "/images/paper/0N8GNM5E88DZKAVQ63FB8G19RY.webp",
     href: "/services#branding-design",
   },
   {
@@ -32,7 +30,6 @@ const services = [
     image: "/images/paper/643XK0KP5KBBEPRHWE25G7P8Q5.webp",
     homeBody:
       "Content strategy, social posts and community management for Instagram, TikTok, LinkedIn and Facebook.",
-    homeImage: "/images/paper/6EBW20T0G3B30YCXVWMQX5QC2S.webp",
     href: "/services#social-media-management",
   },
   {
@@ -43,7 +40,6 @@ const services = [
     image: "/images/paper/5KJ30XX7YWHNNDQY294RKY9NFJ.webp",
     homeBody:
       "Photography, videography, live shoots, CGI and 3D animation for your brand’s campaigns and content.",
-    homeImage: "/images/paper/5KJ30XX7YWHNNDQY294RKY9NFJ.webp",
     href: "/services#content-production",
   },
   {
@@ -53,7 +49,6 @@ const services = [
     tags: "Custom websites · E-commerce · Management",
     image: "/images/paper/6E9Z60BPHVK0GTD9Z4QQS77C5S.webp",
     homeBody: "Custom websites, landing pages and e-commerce stores, with ongoing site management.",
-    homeImage: "/images/paper/6E9Z60BPHVK0GTD9Z4QQS77C5S.webp",
     href: "/services#web-development",
   },
   {
@@ -65,7 +60,6 @@ const services = [
     image: "/images/paper/51E19JNNDMWXQ7JA6BM8PJSFV6.webp",
     homeBody:
       "Local, technical and content SEO to help customers find your business on Google and in AI search answers.",
-    homeImage: "/images/paper/51E19JNNDMWXQ7JA6BM8PJSFV6.webp",
     href: "/services#seo-ai-search",
   },
   {
@@ -76,7 +70,6 @@ const services = [
     image: "/images/paper/1D53KZMTB4GC37AM7FM9RMSTYE.webp",
     homeBody:
       "Google, Meta and Instagram Ads, with campaign strategy, conversion tracking and clear reporting.",
-    homeImage: "/images/paper/1D53KZMTB4GC37AM7FM9RMSTYE.webp",
     href: "/services#performance-marketing",
   },
 ] as const;
