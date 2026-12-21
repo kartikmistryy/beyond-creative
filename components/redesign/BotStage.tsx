@@ -13,7 +13,7 @@ export default function BotStage({ questions }: { questions: readonly string[] }
   const stage = useRef<HTMLDivElement>(null);
   useHideFloatingOrb(stage);
   return (
-    <div ref={stage} className="flex flex-col items-center gap-10 lg:w-150 lg:shrink-0">
+    <div ref={stage} className="flex flex-col items-center gap-10 w-full max-w-150 max-xl:mx-auto xl:min-w-0">
       <p aria-live="polite" className="sr-only">
         AI receptionist: {status === "ready" && isOpen ? voiceAgent.listening : voiceAgent.status[status]}
       </p>

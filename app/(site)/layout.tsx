@@ -21,7 +21,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
       <SiteMotion>
         <SiteHeader />
         {/* Above the sticky footer so the footer is uncovered as the page scrolls away. A negative z on the footer would also hide it from clicks. */}
-        <main id="main-content" className="relative z-10 bg-studio-bg">{children}</main>
+        <main id="main-content" className="relative z-10 overflow-x-clip bg-studio-bg">{children}</main>
         <SiteFooter />
       </SiteMotion>
     </div>

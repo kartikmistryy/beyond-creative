@@ -11,7 +11,7 @@ export default function AboutProcess({ content }: { content: typeof about.proces
   const [active, setActive] = useState(0);
   return (
     <section className="border-t border-rule bg-black px-7 py-35 font-body font-normal text-white lg:py-0">
-      <div className="flex flex-col gap-16 lg:h-svh lg:justify-center lg:gap-12">
+      <div className="flex flex-col gap-16 lg:min-h-svh lg:justify-center lg:gap-12 lg:py-20">
         <div className="flex flex-col gap-6 lg:flex-row-reverse lg:items-end lg:justify-between">
           <Eyebrow index="05">{content.label}</Eyebrow>
           <h2 className="text-statement font-light tracking-tight">

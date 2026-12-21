@@ -168,5 +168,8 @@
   --text-about-step-title--line-height: 0.935;
   --text-about-strip: 2.5rem;
   --text-about-strip--line-height: 2.5rem;
-  --spacing-about-panels: min(40rem, calc(100svh - 20rem));
+  --spacing-about-panels: clamp(30rem, calc(100svh - 20rem), 40rem);
 }
+
+/* Viewports tall enough to hold the whole footer (885px at 1920 wide), so its sticky reveal never crops the top. */
+@custom-variant tall (@media (min-height: 56rem));

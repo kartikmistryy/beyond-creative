@@ -6,8 +6,8 @@ import Lines from "./Lines";
 // ponytail: bg-stone-100 / text-orange-700 stand in for Paper's #F4F1EC / #C42A00 until colour tokens exist.
 export default function AutomationDemo({ content }: { content: typeof automation.demo }) {
   return (
-    <section className="flex flex-col justify-between gap-20 bg-stone-100 px-7 py-35 font-body font-normal text-black lg:flex-row">
-      <div className="flex flex-col gap-10 lg:w-160 lg:shrink-0">
+    <section className="flex flex-col justify-between gap-20 bg-stone-100 px-7 py-35 font-body font-normal text-black xl:flex-row">
+      <div className="flex flex-col gap-10 xl:w-160 xl:min-w-0">
         <div className="*:text-black">
           <Eyebrow index="02">{content.label}</Eyebrow>
         </div>
