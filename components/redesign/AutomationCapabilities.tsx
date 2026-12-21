@@ -5,7 +5,7 @@ import Lines from "./Lines";
 export default function AutomationCapabilities({ content }: { content: typeof automation.capabilities }) {
   return (
     <section className="flex flex-col justify-between gap-20 bg-black px-7 pt-40 pb-35 font-body font-normal text-white lg:flex-row">
-      <div className="flex flex-col gap-7 lg:w-120 lg:shrink-0">
+      <div className="flex flex-col gap-7 lg:w-120 lg:min-w-0">
         <Eyebrow index="03">{content.label}</Eyebrow>
         <h2 className="text-statement font-light tracking-tight">
           <Lines text={content.title} />
@@ -14,7 +14,7 @@ export default function AutomationCapabilities({ content }: { content: typeof au
           {content.body}
         </p>
       </div>
-      <ol className="border-t border-rule lg:w-205 lg:shrink-0">
+      <ol className="border-t border-rule lg:w-205 lg:min-w-0">
         {content.rows.map((row, index) => (
           <li data-motion="row" key={row.title} className="flex gap-7 border-b border-rule py-7">
             <span className="w-12 shrink-0 text-label leading-8 text-studio-orange">

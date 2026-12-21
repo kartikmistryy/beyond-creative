@@ -6,7 +6,7 @@ import Lines from "./Lines";
 export default function AboutFounder({ content }: { content: typeof about.founder }) {
   return (
     <section className="flex flex-col gap-16 bg-black px-7 pb-40 font-body font-normal text-white lg:flex-row lg:gap-3">
-      <figure className="flex flex-col lg:w-170 lg:shrink-0 lg:pb-11">
+      <figure className="flex flex-col lg:w-170 lg:min-w-0 lg:pb-11">
         <div data-motion="image" className="relative aspect-about-portrait overflow-hidden">
           <Image src={content.image} alt={content.alt} fill sizes="(min-width: 64rem) 680px, 100vw" className="object-cover object-top grayscale" />
         </div>

@@ -17,7 +17,7 @@ export default function SiteFooter() {
   useFooterFlag();
   return (
     <footer
-      className="flex flex-col gap-20 bg-studio-orange px-7 pt-10 font-body font-normal text-white lg:sticky lg:bottom-0 lg:gap-16"
+      className="flex flex-col gap-20 bg-studio-orange px-7 pt-10 font-body font-normal text-white lg:gap-16 lg:tall:sticky lg:tall:bottom-0"
     >
       <div className="flex flex-col gap-12 lg:gap-6">
         <div className="flex flex-col gap-4">
