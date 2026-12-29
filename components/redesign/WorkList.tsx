@@ -1,7 +1,7 @@
 import Link from "next/link";
-import type previews from "@/lib/redesign/data/projectPreviews.data";
+import type { Project } from "@/lib/db";
 
-export default function WorkList({ projects }: { projects: readonly (typeof previews)[number][] }) {
+export default function WorkList({ projects }: { projects: readonly Project[] }) {
   return (
     <ul data-motion="stagger" className="border-t border-rule">
       {projects.map((project) => (
@@ -21,7 +21,7 @@ export default function WorkList({ projects }: { projects: readonly (typeof prev
               ⟶
             </span>
             <p className="w-full text-label leading-4.5 text-ash uppercase group-hover:text-white lg:w-auto lg:grow">
-              {project.services.join(" · ")}
+              {project.roles.join(" · ")}
             </p>
           </Link>
         </li>

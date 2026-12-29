@@ -1,29 +1,28 @@
-import { writeFile } from "node:fs/promises";
-import path from "node:path";
+import { createHash } from "node:crypto";
 import { requireAdmin } from "@/lib/auth";
-import { UPLOAD_DIR } from "@/lib/db";
 
-// MIME -> [kind, extension]. Extension comes from here, never from the client filename.
-const TYPES: Record<string, ["image" | "video", string]> = {
-  "image/jpeg": ["image", ".jpg"], "image/png": ["image", ".png"], "image/webp": ["image", ".webp"],
-  "image/avif": ["image", ".avif"], "image/gif": ["image", ".gif"],
-  "video/mp4": ["video", ".mp4"], "video/webm": ["video", ".webm"], "video/quicktime": ["video", ".mov"],
-};
-const MAX = 200 * 1024 * 1024; // 200MB — videos
-
-export async function POST(req: Request) {
+/** Signs a direct browser-to-Cloudinary upload. Files skip our server because Vercel caps request bodies at 4.5 MB. */
+export async function POST() {
   try {
     await requireAdmin();
   } catch {
     return Response.json({ error: "Unauthorized" }, { status: 401 });
   }
-  const file = (await req.formData()).get("file");
-  if (!(file instanceof File)) return Response.json({ error: "No file" }, { status: 400 });
-  const [type, ext] = TYPES[file.type] ?? [];
-  if (!type) return Response.json({ error: `Unsupported type ${file.type}` }, { status: 415 });
-  if (file.size > MAX) return Response.json({ error: "File too large (200MB max)" }, { status: 413 });
+  if (!process.env.CLOUDINARY_URL)
+    return Response.json({ error: "Uploads aren't set up yet. Paste a link instead." }, { status: 503 });
 
-  const name = `${Date.now()}-${crypto.randomUUID().slice(0, 8)}${ext}`;
-  await writeFile(path.join(UPLOAD_DIR, name), Buffer.from(await file.arrayBuffer()));
-  return Response.json({ url: `/uploads/${name}`, type });
+  // cloudinary://<api key>:<api secret>@<cloud name>
+  const { username: apiKey, password: secret, hostname: cloud } = new URL(process.env.CLOUDINARY_URL);
+  const signed = {
+    allowed_formats: "jpg,png,webp,avif,gif,mp4,webm,mov",
+    folder: "beyond-creative",
+    timestamp: String(Math.floor(Date.now() / 1000)),
+  };
+  // Cloudinary signs the parameters in alphabetical order, which is how they are written above.
+  const payload = Object.entries(signed).map(([name, value]) => `${name}=${value}`).join("&");
+  const signature = createHash("sha1").update(payload + secret).digest("hex");
+  return Response.json({
+    url: `https://api.cloudinary.com/v1_1/${cloud}/auto/upload`,
+    fields: { ...signed, api_key: apiKey, signature },
+  });
 }

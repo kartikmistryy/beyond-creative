@@ -1,7 +1,8 @@
+import { listProjects } from "@/lib/db";
 import home from "./data/home.data";
 import services from "./data/services.data";
-import projects from "./data/projectPreviews.data";
 
-export default function loadHomePage() {
+export default async function loadHomePage() {
+  const projects = (await listProjects()).filter((project) => project.featured);
   return { content: home, projects, services };
 }

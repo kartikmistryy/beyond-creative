@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { checkPassword, login, logout, requireAdmin } from "@/lib/auth";
 import {
   LAYOUTS, LEAD_STATUSES, deleteLead, deleteProject, saveProject, slugTaken, updateLead,
-  type Block, type Credit, type Media, type Project,
+  type Block, type Credit, type Impact, type Media, type Stat, type Project,
 } from "@/lib/db";
 
 export async function loginAction(_: string | undefined, f: FormData) {
@@ -20,8 +20,8 @@ export async function logoutAction() {
 
 // ---- Projects --------------------------------------------------------------
 
-// Trust boundary: the editor posts JSON. Only allow http(s) or our own /uploads URLs (blocks javascript: etc).
-const okUrl = (u: unknown) => typeof u === "string" && /^(https?:\/\/|\/uploads\/)/.test(u);
+// Trust boundary: the editor posts JSON. Only allow http(s) or our own /images files (blocks javascript: etc).
+const okUrl = (u: unknown) => typeof u === "string" && /^(https?:\/\/|\/images\/)/.test(u);
 const media = (m: unknown): Media | null => {
   const x = m as Media | null;
   return x && okUrl(x.url) ? { url: x.url, type: x.type === "video" ? "video" : "image", alt: String(x.alt ?? "") } : null;
@@ -45,7 +45,13 @@ export async function saveProjectAction(_: SaveState, f: FormData): Promise<Save
   const slug = str(raw.slug).toLowerCase();
   if (!title) return { error: "Title is required." };
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) return { error: "Slug must be lowercase letters, numbers and dashes." };
-  if (slugTaken(slug, id)) return { error: `Another project already uses “${slug}”.` };
+  if (await slugTaken(slug, id)) return { error: `Another project already uses “${slug}”.` };
+
+  const website = str(raw.website);
+  if (website && !(/^https?:\/\//.test(website) && URL.canParse(website)))
+    return { error: "Website must be a full link, starting with https://" };
+  const cover = media(raw.cover);
+  if (cover?.type === "video") return { error: "The cover must be an image. Use the hero for video." };
 
   const blocks: Block[] = (Array.isArray(raw.blocks) ? raw.blocks : [])
     .filter((b: Block) => b && b.layout in LAYOUTS)
@@ -61,26 +67,39 @@ export async function saveProjectAction(_: SaveState, f: FormData): Promise<Save
     .map((c: Credit) => ({ role: str(c?.role), name: str(c?.name) }))
     .filter((c: Credit) => c.role || c.name);
 
+  const rawImpact = raw.impact as Partial<Impact> | null | undefined;
+  const stats: Stat[] = (Array.isArray(rawImpact?.stats) ? rawImpact.stats : [])
+    .map((s: Stat) => ({ value: str(s?.value, 20), label: str(s?.label, 80), description: str(s?.description) }))
+    .filter((s: Stat) => s.value || s.label || s.description);
+  if (stats.some((s) => !s.value || !s.label)) return { error: "Each result needs a number and a label." };
+  const impact: Impact | null = stats.length
+    ? { heading: str(rawImpact?.heading), period: str(rawImpact?.period), source: str(rawImpact?.source), stats }
+    : null;
+
   const p: Omit<Project, "id"> & { id?: number } = {
     id,
     slug,
     title,
     summary: str(raw.summary),
     description: str(raw.description, 10000),
+    approach: str(raw.approach, 10000),
+    website,
     client: str(raw.client),
     year: str(raw.year, 20),
     roles: list(raw.roles),
     team: list(raw.team),
     tags: list(raw.tags),
-    cover: media(raw.cover),
+    logo: media(raw.logo),
+    cover,
     hero: media(raw.hero),
     blocks,
     credits,
+    impact,
     featured: !!raw.featured,
     published: !!raw.published,
     sort: Number(raw.sort) || 0,
   };
-  const saved = saveProject(p);
+  const saved = await saveProject(p);
   revalidatePath("/", "layout");
   if (!id) redirect(`/admin/projects/${saved}?created=1`);
   return { saved: Date.now() };
@@ -88,7 +107,7 @@ export async function saveProjectAction(_: SaveState, f: FormData): Promise<Save
 
 export async function deleteProjectAction(f: FormData) {
   await requireAdmin();
-  deleteProject(Number(f.get("id")));
+  await deleteProject(Number(f.get("id")));
   revalidatePath("/", "layout");
   redirect("/admin");
 }
@@ -99,12 +118,12 @@ export async function updateLeadAction(f: FormData) {
   await requireAdmin();
   const status = String(f.get("status"));
   if (!LEAD_STATUSES.includes(status as (typeof LEAD_STATUSES)[number])) return;
-  updateLead(Number(f.get("id")), status, str(f.get("notes"), 5000));
+  await updateLead(Number(f.get("id")), status, str(f.get("notes"), 5000));
   revalidatePath("/admin");
 }
 
 export async function deleteLeadAction(f: FormData) {
   await requireAdmin();
-  deleteLead(Number(f.get("id")));
+  await deleteLead(Number(f.get("id")));
   revalidatePath("/admin");
 }

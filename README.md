@@ -34,3 +34,19 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## CMS
+
+Projects are managed at `/admin` and stored in Neon Postgres. Uploads go to Cloudinary. Both the site and the build need:
+
+| Variable | What it is |
+| --- | --- |
+| `DATABASE_URL` | Neon connection string. Local development uses the separate `dev` database. |
+| `ADMIN_PASSWORD`, `AUTH_SECRET` | Admin login. |
+| `CLOUDINARY_URL` | `cloudinary://<api key>:<api secret>@<cloud name>`. Without it, uploads are off but pasted links work. |
+
+Create the tables and launch projects in a new database (safe to run again):
+
+```bash
+node --env-file=.env.local scripts/setup-db.mjs
+```

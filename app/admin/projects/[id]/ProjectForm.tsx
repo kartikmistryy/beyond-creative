@@ -2,14 +2,17 @@
 import { useActionState, useState } from "react";
 import type { Block, Layout, Media, Project } from "@/lib/db";
 import { Media as MediaView } from "@/components/Media";
+import { ImpactFields } from "./ImpactFields";
+import { uploadMedia } from "./uploadMedia";
 import { deleteProjectAction, saveProjectAction } from "../../actions";
 
-// keep in sync with LAYOUTS in lib/db.ts (can't import runtime values from a node:sqlite module into the client)
+// keep in sync with LAYOUTS in lib/db.ts (importing it here would pull the database driver into the client)
 const LAYOUTS: Record<Layout, { label: string; slots: number; text: boolean }> = {
   full: { label: "Full bleed", slots: 1, text: false },
   inset: { label: "Inset", slots: 1, text: false },
   "two-up": { label: "Half bleed · 2 media", slots: 2, text: false },
   "media-text": { label: "Half bleed · media + text", slots: 1, text: true },
+  "media-logo": { label: "Half bleed · media + logo", slots: 1, text: false },
   text: { label: "Text only", slots: 0, text: true },
 };
 
@@ -37,6 +40,7 @@ export function ProjectForm({ initial }: { initial: Project }) {
   return (
     <form action={action} className="space-y-12 pb-32">
       <input type="hidden" name="data" value={JSON.stringify(p)} />
+      <input type="hidden" name="id" value={p.id} />
 
       <Section title="Basics">
         <div className="grid gap-4 md:grid-cols-2">
@@ -68,6 +72,12 @@ export function ProjectForm({ initial }: { initial: Project }) {
           <Field label="Description" wide>
             <textarea className={field} rows={4} value={p.description} onChange={(e) => set("description", e.target.value)} />
           </Field>
+          <Field label="Approach" wide>
+            <textarea className={field} rows={3} value={p.approach} onChange={(e) => set("approach", e.target.value)} />
+          </Field>
+          <Field label="Client website" wide>
+            <input type="url" className={field} placeholder="https://" value={p.website} onChange={(e) => set("website", e.target.value)} />
+          </Field>
         </div>
       </Section>
 
@@ -87,15 +97,16 @@ export function ProjectForm({ initial }: { initial: Project }) {
             <input type="checkbox" checked={p.published} onChange={(e) => set("published", e.target.checked)} /> Published
           </label>
           <label className="flex items-center gap-2">
-            <input type="checkbox" checked={p.featured} onChange={(e) => set("featured", e.target.checked)} /> Featured on home
+            <input type="checkbox" checked={p.featured} onChange={(e) => set("featured", e.target.checked)} /> Featured on home (first three by sort order)
           </label>
         </div>
       </Section>
 
-      <Section title="Cover & hero">
+      <Section title="Cover, hero & logo">
         <div className="grid gap-4 md:grid-cols-2">
-          <MediaField label="Cover (cards & listings)" value={p.cover} onChange={(m) => set("cover", m)} />
+          <MediaField label="Cover (cards & listings — image only)" value={p.cover} onChange={(m) => set("cover", m)} />
           <MediaField label="Hero (top of project page — video recommended)" value={p.hero} onChange={(m) => set("hero", m)} />
+          <MediaField label="Client logo (used by “media + logo” blocks)" value={p.logo} onChange={(m) => set("logo", m)} />
         </div>
       </Section>
 
@@ -153,6 +164,10 @@ export function ProjectForm({ initial }: { initial: Project }) {
         </div>
       </Section>
 
+      <Section title="Results">
+        <ImpactFields value={p.impact} onChange={(impact) => set("impact", impact)} />
+      </Section>
+
       <Section title="Credits">
         <div className="space-y-2">
           {p.credits.map((c, i) => (
@@ -182,8 +197,6 @@ export function ProjectForm({ initial }: { initial: Project }) {
           {!!p.id && (
             <button
               formAction={deleteProjectAction}
-              name="id"
-              value={p.id}
               formNoValidate
               onClick={(e) => !confirm(`Delete “${p.title}”? This can't be undone.`) && e.preventDefault()}
               className="ml-auto text-sm text-red-600 hover:underline"
@@ -204,13 +217,12 @@ function MediaField({ label, value, onChange }: { label: string; value: Media | 
   async function upload(file: File) {
     setBusy(true);
     setErr("");
-    const body = new FormData();
-    body.append("file", file);
-    const r = await fetch("/api/upload", { method: "POST", body }).catch(() => null);
-    const j = await r?.json().catch(() => null);
+    try {
+      onChange({ ...(await uploadMedia(file)), alt: value?.alt ?? "" });
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : "Upload failed");
+    }
     setBusy(false);
-    if (!r?.ok) return setErr(j?.error ?? "Upload failed");
-    onChange({ url: j.url, type: j.type, alt: value?.alt ?? "" });
   }
 
   const type = (url: string): Media["type"] => (/\.(mp4|webm|mov)(\?|$)/i.test(url) ? "video" : "image");
@@ -272,6 +284,7 @@ function LayoutIcon({ layout }: { layout: Layout }) {
       {layout === "inset" && <span className={`${box} m-[2px] flex-1`} />}
       {layout === "two-up" && (<><span className={`${box} flex-1`} /><span className={`${box} flex-1`} /></>)}
       {layout === "media-text" && (<><span className={`${box} flex-1`} /><span className="flex flex-1 flex-col justify-center gap-px px-px"><span className={`${box} h-px`} /><span className={`${box} h-px`} /></span></>)}
+      {layout === "media-logo" && (<><span className={`${box} flex-1`} /><span className="grid flex-1 place-items-center"><span className={`${box} size-1`} /></span></>)}
       {layout === "text" && <span className="flex flex-1 flex-col justify-center gap-px px-1"><span className={`${box} h-px`} /><span className={`${box} h-px`} /><span className={`${box} h-px`} /></span>}
     </span>
   );

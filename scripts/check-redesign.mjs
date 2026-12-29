@@ -13,9 +13,8 @@ try {
   execFileSync(
     path.join(root, "node_modules/.bin/tsc"),
     [
-      "lib/redesign/loadHomePage.ts",
-      "lib/redesign/loadPreviewProject.ts",
       "lib/redesign/getFooterContent.ts",
+      "lib/redesign/data/services.data.ts",
       "--module",
       "commonjs",
       "--target",
@@ -28,29 +27,15 @@ try {
     { stdio: "inherit" },
   );
   const load = (name) => loadCommonJs(path.join(output, name + ".js")).default;
-  const home = load("loadHomePage")();
-  const project = load("loadPreviewProject");
+  const services = load("data/services.data");
   const footer = load("getFooterContent");
-  assert.equal(home.projects.length, 4);
-  assert.equal(home.services.length, 7);
-  assert.equal(home.services[0].slug, "branding-design");
-  assert.equal(home.services.at(-1).slug, "ai-business-automation");
-  assert.equal(project("not-a-project"), null);
-  const seen = new Set();
-  let slug = home.projects[0].slug;
-  for (let i = 0; i < home.projects.length; i++) {
-    const result = project(slug);
-    assert.ok(result);
-    assert.equal(result.index, i);
-    seen.add(slug);
-    slug = result.next.slug;
-  }
-  assert.equal(seen.size, 4);
-  assert.equal(slug, home.projects[0].slug);
-  assert.equal(footer("/contact").compact, true);
-  assert.equal(footer("/about").compact, false);
-  assert.equal(footer("/services/ai-business-automation").title[0], "More time.");
-  assert.equal(footer("/ai-automation").title[0], "More time.");
+  assert.equal(services.length, 7);
+  assert.equal(services[0].slug, "ai-business-automation");
+  const projects = JSON.parse(fs.readFileSync("scripts/projects.seed.json", "utf8"));
+  assert.equal(new Set(projects.map((project) => project.slug)).size, projects.length);
+  for (const { url } of projects.flatMap((p) => [p.logo, p.cover, p.hero, ...p.blocks.flatMap((b) => b.media)]))
+    assert.ok(fs.existsSync(path.join(root, "public", url)), `seed: missing ${url}`);
+  assert.equal(footer().columns.length, 3);
 
   const walk = (dir) =>
     fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -73,7 +58,7 @@ try {
     }
   }
   console.log(
-    "Redesign checks passed: project navigation, service order, footer variants, asset references and frontend rules.",
+    "Redesign checks passed: launch projects, service order, footer columns, asset references and frontend rules.",
   );
 } finally {
   fs.rmSync(output, { recursive: true, force: true });

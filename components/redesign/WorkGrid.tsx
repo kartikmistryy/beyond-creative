@@ -1,10 +1,10 @@
 import { Fragment } from "react";
 import Link from "next/link";
 import content from "@/lib/redesign/data/workPage.data";
-import type previews from "@/lib/redesign/data/projectPreviews.data";
+import type { Project } from "@/lib/db";
 import WorkTile from "./WorkTile";
 
-export default function WorkGrid({ projects }: { projects: readonly (typeof previews)[number][] }) {
+export default function WorkGrid({ projects }: { projects: readonly Project[] }) {
   const { note, cta } = content;
   return (
     <div className="grid gap-3 md:grid-cols-3">

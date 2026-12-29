@@ -5,7 +5,7 @@ export const site = {
   email: "hello@beyondcreative.studio",
   phone: "+91 00000 00000",
   city: "Mumbai, India",
-  // Home background reel (mp4/webm URL or /uploads/… path). Empty = first featured project's hero.
+  // Home background reel (mp4/webm URL). Empty = first featured project's hero.
   reel: "",
   socials: [
     { label: "Instagram", href: "https://instagram.com" },

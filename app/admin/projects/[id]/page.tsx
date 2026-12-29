@@ -6,14 +6,14 @@ import { ProjectForm } from "./ProjectForm";
 export const dynamic = "force-dynamic";
 
 const blank: Project = {
-  id: 0, slug: "", title: "", summary: "", description: "", client: "", year: String(new Date().getFullYear()),
-  roles: [], team: [], tags: [], cover: null, hero: null, blocks: [], credits: [],
+  id: 0, slug: "", title: "", summary: "", description: "", approach: "", website: "", client: "", year: String(new Date().getFullYear()),
+  roles: [], team: [], tags: [], logo: null, cover: null, hero: null, blocks: [], credits: [], impact: null,
   featured: false, published: false, sort: 0,
 };
 
 export default async function EditProject({ params, searchParams }: PageProps<"/admin/projects/[id]">) {
   const { id } = await params;
-  const p = id === "new" ? blank : getProject({ id: Number(id) }, { all: true });
+  const p = id === "new" ? blank : await getProject({ id: Number(id) || 0 }, { all: true });
   if (!p) notFound();
   const created = (await searchParams).created === "1";
 
