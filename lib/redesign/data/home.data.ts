@@ -4,7 +4,7 @@ const home = {
     title: ["Go beyond.", "Get noticed."],
     label: "(    CREATIVE & AI AGENCY    ·    MELBOURNE    )",
     image: "/images/paper/7FGR4M0YVJTNP7E3KH111VNZAM.webp",
-    video: "/videos/showreel.mp4",
+    video: "/hero.mp4",
     cue: "Scroll down",
     taglines: [
       "Ideas that refuse to blend in.",
