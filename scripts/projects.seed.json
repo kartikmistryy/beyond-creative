@@ -1,0 +1,216 @@
+[
+  {
+    "slug": "moti-mahal",
+    "title": "Moti Mahal",
+    "summary": "Food. People. Place.",
+    "description": "A visual story built around the warmth of the room, the people behind the food and the experience of being there.",
+    "approach": "Capture the atmosphere and turn everyday moments into a consistent library of film and social content.",
+    "website": "https://motimahalrestaurant.com.au/",
+    "client": "",
+    "year": "",
+    "roles": [
+      "Cinematography",
+      "Social media",
+      "Content creation"
+    ],
+    "team": [],
+    "tags": [],
+    "logo": {
+      "url": "/images/paper/61QHQKNZ8RNDB3K55768TV00VE.webp",
+      "type": "image",
+      "alt": "Moti Mahal logo"
+    },
+    "cover": {
+      "url": "/images/paper/0ZNVAXSCS2V484EXGXWHXMM88R.webp",
+      "type": "image",
+      "alt": "Moti Mahal project photography"
+    },
+    "hero": {
+      "url": "/images/paper/0ZNVAXSCS2V484EXGXWHXMM88R.webp",
+      "type": "image",
+      "alt": "Moti Mahal project photography"
+    },
+    "blocks": [
+      {
+        "id": "wide",
+        "layout": "full",
+        "media": [
+          {
+            "url": "/images/paper/7VD14ZW5R4RQ517G21ET7SSQD2.webp",
+            "type": "image",
+            "alt": "Moti Mahal project photography"
+          }
+        ]
+      },
+      {
+        "id": "tall",
+        "layout": "media-logo",
+        "media": [
+          {
+            "url": "/images/paper/7JA4Y07QKX517GN2BMBDB5A857.webp",
+            "type": "image",
+            "alt": "Moti Mahal project photography"
+          }
+        ]
+      }
+    ],
+    "credits": [],
+    "impact": null,
+    "featured": true,
+    "published": true,
+    "sort": 0
+  },
+  {
+    "slug": "indian-care",
+    "title": "IndianCare",
+    "summary": "Stories that bring people together.",
+    "description": "A people-first content series that puts the community, its voices and its everyday moments at the centre.",
+    "approach": "Build a warm visual language across event photography, short films and social stories.",
+    "website": "https://www.indiancare.org.au/",
+    "client": "",
+    "year": "",
+    "roles": [
+      "Content creation",
+      "Social media",
+      "Cinematography"
+    ],
+    "team": [],
+    "tags": [],
+    "logo": {
+      "url": "/images/paper/7CWMK4ZE1108NK8VCEAY0AJJNK.webp",
+      "type": "image",
+      "alt": "IndianCare logo"
+    },
+    "cover": {
+      "url": "/images/paper/0YJW06K2M31HAPCQT8E6S4PD5X.webp",
+      "type": "image",
+      "alt": "IndianCare project photography"
+    },
+    "hero": {
+      "url": "/images/paper/0YJW06K2M31HAPCQT8E6S4PD5X.webp",
+      "type": "image",
+      "alt": "IndianCare project photography"
+    },
+    "blocks": [
+      {
+        "id": "wide",
+        "layout": "full",
+        "media": [
+          {
+            "url": "/images/paper/5KY94QGNWPSQY2P2P1E1QWW1EM.webp",
+            "type": "image",
+            "alt": "IndianCare project photography"
+          }
+        ]
+      },
+      {
+        "id": "tall",
+        "layout": "media-logo",
+        "media": [
+          {
+            "url": "/images/paper/2VZV4P9HXTWQG66HJHHHQP5B88.webp",
+            "type": "image",
+            "alt": "IndianCare project photography"
+          }
+        ]
+      }
+    ],
+    "credits": [],
+    "impact": {
+      "heading": "Five months. Measurable impact.",
+      "period": "13 Jul — 17 Dec 2026",
+      "source": "Source: Meta Business Suite & YouTube Studio. Series counts as at 18 Dec 2026.",
+      "stats": [
+        {
+          "value": "758.7K",
+          "label": "Total views",
+          "description": "Across Facebook, Instagram & YouTube"
+        },
+        {
+          "value": "+1,036",
+          "label": "New followers",
+          "description": "Including YouTube subscribers"
+        },
+        {
+          "value": "4.9K",
+          "label": "Content interactions",
+          "description": "Likes, comments & shares"
+        },
+        {
+          "value": "403K+",
+          "label": "Chai with Police",
+          "description": "Cross-platform views"
+        },
+        {
+          "value": "173.6K",
+          "label": "Come for Connections",
+          "description": "Views in the first 14 days"
+        }
+      ]
+    },
+    "featured": true,
+    "published": true,
+    "sort": 1
+  },
+  {
+    "slug": "beta-panels",
+    "title": "Beta Panels",
+    "summary": "Craft, seen up close.",
+    "description": "An inside look at the care, skill and detail behind the workshop, told through film and a clear social content system.",
+    "approach": "Capture the people and process, then shape the footage into a flexible set of films, photos and short-form edits.",
+    "website": "https://betapanels.com.au/",
+    "client": "",
+    "year": "",
+    "roles": [
+      "Cinematography",
+      "Content creation",
+      "Social media"
+    ],
+    "team": [],
+    "tags": [],
+    "logo": {
+      "url": "/images/paper/20HFX8AX4FZTMMHWY2NQE3ESJH.webp",
+      "type": "image",
+      "alt": "Beta Panels logo"
+    },
+    "cover": {
+      "url": "/images/paper/5C0P5F7T11JTQM87A2HEG3K3Q7.webp",
+      "type": "image",
+      "alt": "Beta Panels project photography"
+    },
+    "hero": {
+      "url": "/images/paper/5C0P5F7T11JTQM87A2HEG3K3Q7.webp",
+      "type": "image",
+      "alt": "Beta Panels project photography"
+    },
+    "blocks": [
+      {
+        "id": "wide",
+        "layout": "full",
+        "media": [
+          {
+            "url": "/images/paper/3Z73AGDJYM269CFR0XDVSQSYDT.webp",
+            "type": "image",
+            "alt": "Beta Panels project photography"
+          }
+        ]
+      },
+      {
+        "id": "tall",
+        "layout": "media-logo",
+        "media": [
+          {
+            "url": "/images/paper/6S501VNH9MSXV7304V68YRS1ZE.webp",
+            "type": "image",
+            "alt": "Beta Panels project photography"
+          }
+        ]
+      }
+    ],
+    "credits": [],
+    "impact": null,
+    "featured": true,
+    "published": true,
+    "sort": 2
+  }
+]

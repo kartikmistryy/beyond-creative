@@ -10,6 +10,7 @@ const workPage = {
   cta: { title: ["Your project", "here."], action: "Bring us the brief", href: "/contact" },
   project: {
     label: "Project",
+    impact: "The impact",
     details: "Project details",
     services: "Services",
     website: "Website",

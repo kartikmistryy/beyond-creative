@@ -7,8 +7,7 @@ export const dynamic = "force-dynamic";
 
 export default async function Admin({ searchParams }: PageProps<"/admin">) {
   const tab = (await searchParams).tab === "leads" ? "leads" : "projects";
-  const projects = listProjects({ all: true });
-  const leads = listLeads();
+  const [projects, leads] = await Promise.all([listProjects({ all: true }), listLeads()]);
   const fresh = leads.filter((l) => l.status === "new").length;
 
   return (
@@ -85,7 +84,7 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
                 <span className="font-medium">{l.name}</span>
                 <a href={`mailto:${l.email}`} className="link text-blue">{l.email}</a>
                 {l.company && <span className="text-muted">{l.company}</span>}
-                <span className="ml-auto text-muted">{new Date(l.created_at + "Z").toLocaleString()}</span>
+                <span className="ml-auto text-muted">{l.created_at.toLocaleString()}</span>
               </summary>
               <div className="mt-4 grid gap-4 md:grid-cols-2">
                 <div className="space-y-2 text-sm">

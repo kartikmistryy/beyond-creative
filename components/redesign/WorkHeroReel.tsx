@@ -1,11 +1,12 @@
 "use client";
 
-import Image from "next/image";
+import type { Project } from "@/lib/db";
 import useCycle from "@/lib/redesign/useCycle";
+import CoverImage from "./CoverImage";
 
 type Props = {
   label: string;
-  projects: readonly { title: string; services: readonly string[]; src: string }[];
+  projects: readonly Project[];
 };
 
 /**
@@ -19,11 +20,10 @@ export default function WorkHeroReel({ label, projects }: Props) {
     <>
       <div aria-hidden="true" className="absolute inset-0 -z-10">
         {projects.map((project, index) => (
-          <Image
-            key={project.src}
-            src={project.src}
+          <CoverImage
+            key={project.slug}
+            media={project.cover}
             alt=""
-            fill
             sizes="100vw"
             priority={index === 0}
             className={`object-cover transition-opacity duration-1000 ${index === active ? "opacity-100" : "opacity-0"}`}
@@ -35,10 +35,10 @@ export default function WorkHeroReel({ label, projects }: Props) {
       <div data-motion="fade" className="flex w-full max-w-90 shrink-0 flex-col gap-3.5 lg:pb-3.5">
         <p className="text-label leading-4 tracking-widest text-studio-orange uppercase">{label}</p>
         <p className="font-display text-4xl leading-none uppercase">{current.title}</p>
-        <p className="text-base">{current.services.join(" · ")}</p>
+        <p className="text-base">{current.roles.join(" · ")}</p>
         <div aria-hidden="true" className="flex gap-1.5 pt-2">
           {projects.map((project, index) => (
-            <span key={project.src} className="h-0.5 flex-1 overflow-hidden bg-white/30">
+            <span key={project.slug} className="h-0.5 flex-1 overflow-hidden bg-white/30">
               {index === active && (
                 <span key={active} className="block h-full origin-left bg-studio-orange motion-safe:animate-reel-fill" />
               )}

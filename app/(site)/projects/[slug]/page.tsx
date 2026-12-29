@@ -1,23 +1,23 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import loadPreviewProject from "@/lib/redesign/loadPreviewProject";
+import { getProject, listProjects } from "@/lib/db";
 import loadCmsProject from "@/lib/redesign/loadCmsProject";
-import PreviewProject from "@/components/redesign/PreviewProject";
 import CmsProject from "@/components/redesign/CmsProject";
 
+export const dynamic = "force-static";
+
+// Built ahead of time; saving in /admin refreshes them.
+export async function generateStaticParams() {
+  return (await listProjects()).map(({ slug }) => ({ slug }));
+}
+
 export async function generateMetadata({ params }: PageProps<"/projects/[slug]">): Promise<Metadata> {
-  const { slug } = await params;
-  const content = loadPreviewProject(slug) ?? (await loadCmsProject(slug));
-  return content
-    ? { title: content.project.title, description: content.project.summary }
-    : { title: "Project not found" };
+  const project = await getProject({ slug: (await params).slug });
+  return project ? { title: project.title, description: project.summary } : { title: "Project not found" };
 }
 
 export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
-  const { slug } = await params;
-  const preview = loadPreviewProject(slug);
-  if (preview) return <PreviewProject content={preview} />;
-  const cms = await loadCmsProject(slug);
-  if (!cms) notFound();
-  return <CmsProject content={cms} />;
+  const content = await loadCmsProject((await params).slug);
+  if (!content) notFound();
+  return <CmsProject content={content} />;
 }

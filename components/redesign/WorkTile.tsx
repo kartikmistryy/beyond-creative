@@ -1,29 +1,26 @@
-import Image from "next/image";
 import Link from "next/link";
 import content from "@/lib/redesign/data/workPage.data";
-import type previews from "@/lib/redesign/data/projectPreviews.data";
+import type { Project } from "@/lib/db";
+import CoverImage from "./CoverImage";
 
 export default function WorkTile({
   project,
   wide,
   eager,
 }: {
-  project: (typeof previews)[number];
+  project: Project;
   wide: boolean;
   eager: boolean;
 }) {
-  const image = project.gallery[0];
   return (
     <Link
       data-motion-hover="project"
       href={`/projects/${project.slug}`}
       className={`group relative flex aspect-4/3 flex-col justify-end overflow-hidden p-4.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-studio-orange md:aspect-auto md:h-105 ${wide ? "md:col-span-2" : ""}`}
     >
-      <Image
+      <CoverImage
         data-motion-zoom=""
-        src={image.src}
-        alt={image.alt}
-        fill
+        media={project.cover}
         loading={eager ? "eager" : "lazy"}
         fetchPriority={eager ? "high" : "auto"}
         sizes={wide ? "(max-width: 767px) 100vw, 60vw" : "(max-width: 767px) 100vw, 30vw"}

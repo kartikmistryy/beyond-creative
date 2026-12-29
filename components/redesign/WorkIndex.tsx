@@ -2,13 +2,13 @@
 
 import { useState } from "react";
 import content from "@/lib/redesign/data/workPage.data";
-import type previews from "@/lib/redesign/data/projectPreviews.data";
+import type { Project } from "@/lib/db";
 import WorkGrid from "./WorkGrid";
 import WorkList from "./WorkList";
 
 const views = ["grid", "list"] as const;
 
-export default function WorkIndex({ projects }: { projects: readonly (typeof previews)[number][] }) {
+export default function WorkIndex({ projects }: { projects: readonly Project[] }) {
   const [view, setView] = useState<(typeof views)[number]>("grid");
   return (
     <section

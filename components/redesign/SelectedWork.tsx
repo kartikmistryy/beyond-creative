@@ -1,10 +1,10 @@
 import Link from "next/link";
 import type home from "@/lib/redesign/data/home.data";
-import type previews from "@/lib/redesign/data/projectPreviews.data";
+import type { Project } from "@/lib/db";
 import Eyebrow from "./Eyebrow";
 import HomeWorkCard from "./HomeWorkCard";
 
-type Props = { content: typeof home.work; projects: readonly (typeof previews)[number][] };
+type Props = { content: typeof home.work; projects: readonly Project[] };
 
 export default function SelectedWork({ content, projects }: Props) {
   const [first, second, third] = projects;
@@ -29,15 +29,15 @@ export default function SelectedWork({ content, projects }: Props) {
         </Link>
       </div>
       <div className="grid gap-3 md:grid-cols-3">
-        <HomeWorkCard project={first} view={content.view} className="md:col-span-2" />
-        <HomeWorkCard project={second} view={content.view} />
+        {first && <HomeWorkCard project={first} view={content.view} className="md:col-span-2" />}
+        {second && <HomeWorkCard project={second} view={content.view} />}
         <div className="flex flex-col justify-between gap-6 py-1 md:h-105 md:pr-4.5">
           <span aria-hidden="true" className="text-xl leading-5 text-studio-orange">
             +
           </span>
           <p className="text-lg leading-6.5">{content.description}</p>
         </div>
-        <HomeWorkCard project={third} view={content.view} className="md:col-span-2" />
+        {third && <HomeWorkCard project={third} view={content.view} className="md:col-span-2" />}
       </div>
     </section>
   );
